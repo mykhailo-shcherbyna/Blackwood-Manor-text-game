@@ -49,6 +49,7 @@ public class FurnitureSystem {
 
             if (playerHasKey(player, requiredKeys)) {
                 chosenFurniture.unlock();
+                System.out.println("You unlock the " + chosenFurniture.getName() + ".");
             } else {
                 System.out.println("The " + chosenFurniture.getName() + " is locked. You don't have the right key.");
                 return;
@@ -61,6 +62,7 @@ public class FurnitureSystem {
         triggerIllusion(chosenFurniture, player);
         if (player.isDead()) {
             game.handlePlayerDeath();
+            return;
         }
 
         ArrayList<Item> items = chosenFurniture.getItems();

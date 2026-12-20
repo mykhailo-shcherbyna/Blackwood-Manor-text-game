@@ -168,7 +168,7 @@ public class LocationSystem {
     private void showFurniture(Location location) {
         ArrayList<Furniture> furniture = location.getFurniture();
         if (furniture.isEmpty()) {
-            System.out.println("There are no furniture here.");
+            System.out.println("There is no furniture here.");
             return;
         }
         System.out.println("Furniture here:");

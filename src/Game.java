@@ -1,3 +1,4 @@
+import java.util.NoSuchElementException;
 import java.util.Scanner;
 
 /**
@@ -46,16 +47,25 @@ public class Game {
     public void run() {
         running = true;
         Player player = world.getPlayer();
-        player.setName(getPlayerName());
-        System.out.println("Welcome to Blackwood Manor, " + player.getName() + "!");
 
-        while (running && !player.isDead()) {
-            locationSystem.describe(this);
-            locationSystem.executeScript(this);
+        try {
+            player.setName(getPlayerName());
+            System.out.println("Welcome to Blackwood Manor, " + player.getName() + "!");
 
-            System.out.print("> ");
-            String command = scanner.nextLine().trim();
-            handleCommand(command);
+            while (running && !player.isDead()) {
+                locationSystem.describe(this);
+                locationSystem.executeScript(this);
+
+                // A location script (e.g. the balcony ending or a ghost attack) may have ended the game.
+                if (!running || player.isDead()) break;
+
+                System.out.print("> ");
+                String command = scanner.nextLine().trim();
+                handleCommand(command);
+            }
+        } catch (NoSuchElementException e) {
+            // Input stream was closed (Ctrl+D / end of piped input).
+            System.out.println();
         }
 
         System.out.println("Exiting game...");

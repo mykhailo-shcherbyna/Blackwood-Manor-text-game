@@ -84,14 +84,8 @@ public class World {
                     @Override
                     public void execute(Game game) {
                         System.out.println("You wake up inside the basement.");
-                        Player player = game.getPlayer();
-                        Location location = player.getLocation();
-                        Ghost ghost = location.getGhost();
-
                         EncounterSystem encounterSystem = new EncounterSystem();
-
                         encounterSystem.checkLocationForGhost(game);
-
                     }
                 }
         );
@@ -195,7 +189,7 @@ public class World {
                 "Attic",
                 """
                         The attic air is suffocating, thick with dust and the faint stink of old wood rotting in the heat.
-                        Old trunks and broken furniture sit draped in yellowed sheets, shaped like bodies waiting to rise. 
+                        Old trunks and broken furniture sit draped in yellowed sheets, shaped like bodies waiting to rise.
                         A single bulb dangles overhead, swaying gently though the air is still.
                         Every step you take seems too loud and answered by a faint scuttle somewhere in the dark."""
         );
@@ -216,11 +210,10 @@ public class World {
                     @Override
                     public void execute(Game game) {
                         Player player = game.getPlayer();
-                        Location location = player.getLocation();
-                        Ghost ghost = location.getGhost();
                         EncounterSystem encounterSystem = new EncounterSystem();
-                        for (int i = 0; i<3 ; i++){
+                        for (int i = 0; i < 3; i++) {
                             encounterSystem.checkLocationForGhost(game);
+                            if (player.isDead()) return; // no further attacks once the player has died
                         }
                         System.out.println("Ghost leaves you alone.");
                     }
@@ -249,10 +242,13 @@ public class World {
                         System.out.println("You jump.");
                         Player player = game.getPlayer();
                         int damage = 3;
-                        player.takeDamage(3);
+                        player.takeDamage(damage);
                         System.out.println("You landed and took " + damage + " damage.");
-                        game.handlePlayerDeath();
-                        game.handlePlayerWin();
+                        if (player.isDead()) {
+                            game.handlePlayerDeath();
+                        } else {
+                            game.handlePlayerWin();
+                        }
                     }
                 }
         );
@@ -415,11 +411,11 @@ public class World {
         atticBoxKey = new Item(
                 "Attic box key",
                 "A slightly rusted key from the attic box. It opens the locked bedroom.",
-                EnumSet.of(Item.Property.WEAPON, Item.Property.ACCESSORY),
-                2,
-                2,
+                EnumSet.of(Item.Property.ACCESSORY),
                 0,
-                1,
+                0,
+                0,
+                0,
                 false
         );
 
