@@ -2,19 +2,17 @@ import java.util.EnumSet;
 import java.util.Set;
 
 /**
- *
  * Represents an item in the game with various properties, uses, and effects.
  */
 public final class Item {
 
     /**
-     *
      * Defines the type of properties an item can have.
      */
     public enum Property {
-        WEAPON,
-        CONSUMABLE,
-        ACCESSORY,
+        WEAPON,      // can be used to block ghost attacks
+        CONSUMABLE,  // listed by the "consume" command
+        ACCESSORY,   // no game effect of its own (keys, keepsakes)
     }
 
     private final String name;
@@ -22,7 +20,6 @@ public final class Item {
     private final String description;
 
     /**
-     *
      * The set of properties associated with the item
      */
     private final EnumSet<Property> properties;
@@ -38,13 +35,12 @@ public final class Item {
     private int usesMade = 0;
 
     /**
-     *
-     * Whether this item stuns ghosts when used
+     * Whether blocking with this item negates all of the attack's damage
+     * (the "stun"; the ghost's own stunned flag is not set)
      */
     private final boolean stunning;
 
     /**
-     *
      * Creates a new item.
      *
      * @param name the item's name
@@ -52,8 +48,8 @@ public final class Item {
      * @param properties the set of properties this item has
      * @param healingAmount the healing amount provided by the item
      * @param ghostDamageReduction the damage reduction against ghosts
-     * @param illusionProtectionDuration the duration of illusion protection
-     * @param maxUses the maximum number of uses (0 if permanent)
+     * @param illusionProtectionDuration the number of illusion protection charges granted when used
+     * @param maxUses the maximum number of uses (0 if permanent); healing and blocking share this count
      * @param stunning whether the item stuns ghosts when used
      */
     public Item(String name,
@@ -63,8 +59,7 @@ public final class Item {
                 int ghostDamageReduction,
                 int illusionProtectionDuration,
                 int maxUses,
-                boolean stunning)
-    {
+                boolean stunning) {
         this.name = name;
         this.description = description;
 
@@ -82,7 +77,6 @@ public final class Item {
     }
 
     /**
-     *
      * Checks if the item stuns ghosts.
      *
      * @return true if the item is stunning, false otherwise
@@ -100,7 +94,6 @@ public final class Item {
     }
 
     /**
-     *
      * Returns a copy of the item's properties.
      *
      * @return the properties of the item
@@ -130,7 +123,6 @@ public final class Item {
     }
 
     /**
-     *
      * Increments the number of uses made by the item.
      */
     public void incrementUses() {
@@ -142,7 +134,6 @@ public final class Item {
     }
 
     /**
-     *
      * Checks whether the item is permanent (unlimited uses).
      *
      * @return true if the item is permanent, false otherwise
@@ -152,7 +143,6 @@ public final class Item {
     }
 
     /**
-     *
      * Checks whether the item is a healing item.
      *
      * @return true if the item heals, false otherwise
@@ -162,7 +152,6 @@ public final class Item {
     }
 
     /**
-     *
      * Checks whether the item is a weapon.
      *
      * @return true if the item has the WEAPON property
@@ -172,7 +161,6 @@ public final class Item {
     }
 
     /**
-     *
      * Checks whether the item is consumable.
      *
      * @return true if the item has the CONSUMABLE property
@@ -182,7 +170,6 @@ public final class Item {
     }
 
     /**
-     *
      * Checks whether the item is an accessory.
      *
      * @return true if the item has the ACCESSORY property

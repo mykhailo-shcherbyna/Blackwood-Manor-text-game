@@ -56,7 +56,6 @@ public class FurnitureSystem {
             }
         }
 
-        //System.out.println("You open the " + chosenFurniture.getName() + ".");
         System.out.println("You inspect the " + chosenFurniture.getName() + ".");
 
         triggerIllusion(chosenFurniture, player);
@@ -109,6 +108,8 @@ public class FurnitureSystem {
     /**
      *
      * Triggers an illusion associated with a piece of furniture.
+     * If the player has illusion protection, one charge is spent and no damage is dealt.
+     * Either way the illusion is removed, so it only fires once.
      *
      * @param furniture the furniture containing the illusion
      * @param player the player affected by the illusion
@@ -145,7 +146,8 @@ public class FurnitureSystem {
      * @param requiredKeys the list of keys required to unlock furniture
      * @return true if the player has a required key, false otherwise
      */
-    // crowbar can count as key for some door or furniture to break it
+    // Keys are matched by object identity. The crowbar counts as a key only where it is
+    // listed in setKeys (currently just the attic box, see World).
     private boolean playerHasKey(Player player, ArrayList<Item> requiredKeys) {
         if (requiredKeys == null) return false;
 

@@ -1,7 +1,5 @@
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.EnumSet;
-import java.util.List;
 
 /**
  * Represents the game world, including all locations, items, ghosts, and the player.
@@ -64,7 +62,7 @@ public class World {
         Location study;
         Location chapel;
         Location attic;
-        Location lockedBedroom; // locked room behind chapel
+        Location lockedBedroom; // locked room, reachable from the chapel and the study
         Location balcony;
 
         // =========================
@@ -104,7 +102,7 @@ public class World {
                 """
                         A sour, damp smell hangs heavily in the bathroom.
                         Cracked tiles line the floor, cold and slick beneath your feet.
-                        The mirror is fogged, and your reflection seems unnervingly still, as if watching you back"""
+                        The mirror is fogged, and your reflection seems unnervingly still, as if watching you back."""
         );
 
         mainHall = new Location(
@@ -139,7 +137,7 @@ public class World {
                 """
                         The stairwell yawns upward, black and endless.
                         Whispers curl along the walls, as if the house itself is breathing.
-                        Shadows twist unnaturally atop the stairs , and you feel eyes where no one stands."""
+                        Shadows twist unnaturally atop the stairs, and you feel eyes where no one stands."""
         );
 
         mainDoorArea = new Location(
@@ -206,9 +204,10 @@ public class World {
         );
 
         lockedBedroom.setScript(
-                new Location.Script(){
+                new Location.Script() {
                     @Override
                     public void execute(Game game) {
+                        // First visit only: the ghost attacks three times in a row.
                         Player player = game.getPlayer();
                         EncounterSystem encounterSystem = new EncounterSystem();
                         for (int i = 0; i < 3; i++) {
@@ -239,6 +238,7 @@ public class World {
                 new Location.Script() {
                     @Override
                     public void execute(Game game) {
+                        // Ending: the jump costs 3 HP; the player wins if they survive it.
                         System.out.println("You jump.");
                         Player player = game.getPlayer();
                         int damage = 3;
@@ -256,14 +256,15 @@ public class World {
         // =========================
         // 2. Create items
         // =========================
+        // Starting item: blocks 2 damage or heals 2 HP, but has one use shared by both.
         pendant = new Item(
                 "Pendant",
                 """
-                A delicate necklace bearing a small green jewel, smooth and cool against the skin.
-                The stone glows faintly, not with light, but with reassurance, steady and calm.
-                Wearing it fills you with a quiet sense of safety, as though someone gentle is standing just behind you, watching over your steps.
-                In this house of shadows, the necklace feels like a reminder:
-                you were loved here.""",
+                        A delicate necklace bearing a small green jewel, smooth and cool against the skin.
+                        The stone glows faintly, not with light, but with reassurance, steady and calm.
+                        Wearing it fills you with a quiet sense of safety, as though someone gentle is standing just behind you, watching over your steps.
+                        In this house of shadows, the necklace feels like a reminder:
+                        you were loved here.""",
                 EnumSet.of(Item.Property.WEAPON, Item.Property.ACCESSORY),
                 2,
                 2,
@@ -272,13 +273,12 @@ public class World {
                 false
         );
 
-
         crowbar = new Item(
                 "Crowbar",
                 """
-                A rusty crowbar, its metal pitted and cold to the touch.
-                It won’t harm a ghost, but it feels solid, dependable.
-                It can be helpful to open stuck doors or breaking things.""",
+                        A rusty crowbar, its metal pitted and cold to the touch.
+                        It won’t harm a ghost, but it feels solid, dependable.
+                        It can be helpful to open stuck doors or breaking things.""",
                 EnumSet.of(Item.Property.ACCESSORY),
                 0,
                 0,
@@ -290,10 +290,10 @@ public class World {
         bread = new Item(
                 "Loaf of bread",
                 """
-                A stale loaf of bread, left untouched for over a week.
-                The crust is hard, the inside dry — but it’s still edible.
-                Your grandfather bought it not long ago.
-                He never got the chance to eat it.""",
+                        A stale loaf of bread, left untouched for over a week.
+                        The crust is hard, the inside dry — but it’s still edible.
+                        Your grandfather bought it not long ago.
+                        He never got the chance to eat it.""",
                 EnumSet.of(Item.Property.CONSUMABLE),
                 2,
                 0,
@@ -305,10 +305,10 @@ public class World {
         cross = new Item(
                 "Inverted cross",
                 """
-                A wooden cross hangs on the wall, etched with gentle floral carvings that your grandfather made long ago.
-                Even in this haunted house, the cross gives off a soft, steady warmth. A small memory of kindness that refuses to fade.
-                But when you touch it, the wood gives a slight shiver and it begins to turn, slowly,
-                as if something unseen is trying to twist it upside down, weakening the light it carries.""",
+                        A wooden cross hangs on the wall, etched with gentle floral carvings that your grandfather made long ago.
+                        Even in this haunted house, the cross gives off a soft, steady warmth. A small memory of kindness that refuses to fade.
+                        But when you touch it, the wood gives a slight shiver and it begins to turn, slowly,
+                        as if something unseen is trying to twist it upside down, weakening the light it carries.""",
                 EnumSet.of(Item.Property.WEAPON),
                 0,
                 3,
@@ -320,11 +320,11 @@ public class World {
         pill = new Item(
                 "Anti-illusion pill",
                 """
-                A small white pill sealed in a worn blister pack.
-                The label reads: Anti-Hallucination Medication.
-                Your grandfather took one every day. You never understood why. he never seemed ill, never confused.
-                Now, in this house, the meaning feels heavier.
-                Perhaps the pill wasn’t treating a sickness, but holding something back.""",
+                        A small white pill sealed in a worn blister pack.
+                        The label reads: Anti-Hallucination Medication.
+                        Your grandfather took one every day. You never understood why. He never seemed ill, never confused.
+                        Now, in this house, the meaning feels heavier.
+                        Perhaps the pill wasn’t treating a sickness, but holding something back.""",
                 EnumSet.of(Item.Property.CONSUMABLE),
                 0,
                 0,
@@ -336,15 +336,15 @@ public class World {
         ring = new Item(
                 "Shabby ring",
                 """
-                A heavy ring of darkened silver, its surface worn smooth by generations of hands.
-                A small cross is carved into the face, set with a dull red stone that catches the light like a watching eye.
-                As a child, you wanted this ring more than anything.
-                Now it is yours and it feels like an apology that came too late.
-                This was all your grandfather left you. Not the house. Not the land. Not the life he controlled so carefully.
-                Just this ring. cold, unyielding, impossible to ignore.
-                The red stone seems to weigh on your finger, a reminder of rules, expectations, and love that was never spoken out loud.
-                It doesn’t comfort you.
-                It judges.""",
+                        A heavy ring of darkened silver, its surface worn smooth by generations of hands.
+                        A small cross is carved into the face, set with a dull red stone that catches the light like a watching eye.
+                        As a child, you wanted this ring more than anything.
+                        Now it is yours and it feels like an apology that came too late.
+                        This was all your grandfather left you. Not the house. Not the land. Not the life he controlled so carefully.
+                        Just this ring. Cold, unyielding, impossible to ignore.
+                        The red stone seems to weigh on your finger, a reminder of rules, expectations, and love that was never spoken out loud.
+                        It doesn’t comfort you.
+                        It judges.""",
                 EnumSet.of(Item.Property.ACCESSORY),
                 0,
                 0,
@@ -356,14 +356,14 @@ public class World {
         watch = new Item(
                 "Grandfather's watch",
                 """
-                An antique pocket watch of polished gold, surprisingly heavy in your palm.
-                The surface is worn smooth, as if it has been opened and closed too many times to count.
-                It once belonged to your grandfather’s closest friend, a man who never came back from the war.
-                He gave it to your grandfather before he died, pressed into his hand like a final promise.
-                Your grandfather never spoke about it.
-                But whenever he looked at the watch, his eyes would cloud with something that felt like guilt, or grief. he refused to name it.
-                You always sensed he kept it not for its value, but as punishment.
-                A reminder to remember, and never forgive himself for surviving.""",
+                        An antique pocket watch of polished gold, surprisingly heavy in your palm.
+                        The surface is worn smooth, as if it has been opened and closed too many times to count.
+                        It once belonged to your grandfather’s closest friend, a man who never came back from the war.
+                        He gave it to your grandfather before he died, pressed into his hand like a final promise.
+                        Your grandfather never spoke about it.
+                        But whenever he looked at the watch, his eyes would cloud with something that felt like guilt, or grief. He refused to name it.
+                        You always sensed he kept it not for its value, but as punishment.
+                        A reminder to remember, and never forgive himself for surviving.""",
                 EnumSet.of(Item.Property.ACCESSORY),
                 0,
                 0,
@@ -375,9 +375,9 @@ public class World {
         holyWater = new Item(
                 "Holy water",
                 """
-                A small glass vial filled with clear holy water, its surface catching the light with an almost reverent stillness.
-                When you touch it, a gentle warmth spreads through your palm, not heat, but presence, as if something ancient and watchful stirs within.
-                The house seems to recoil from it slightly, the air growing calmer around the vial, as though its quiet power pushes back against the darkness.""",
+                        A small glass vial filled with clear holy water, its surface catching the light with an almost reverent stillness.
+                        When you touch it, a gentle warmth spreads through your palm, not heat, but presence, as if something ancient and watchful stirs within.
+                        The house seems to recoil from it slightly, the air growing calmer around the vial, as though its quiet power pushes back against the darkness.""",
                 EnumSet.of(Item.Property.WEAPON, Item.Property.CONSUMABLE),
                 0,
                 0,
@@ -408,6 +408,8 @@ public class World {
                 false
         );
 
+        // Keys must stay permanent (0 uses) and non-weapon/non-healing,
+        // otherwise blocking or healing with them would use them up.
         atticBoxKey = new Item(
                 "Attic box key",
                 "A slightly rusted key from the attic box. It opens the locked bedroom.",
@@ -419,7 +421,9 @@ public class World {
                 false
         );
 
-        // ===== Create main ghosts =====
+        // =========================
+        // 3. Create ghosts
+        // =========================
         basementGhost = new Ghost(
                 "Basement ghost",
                 "A freezing shadow lunges from the darkness as you wake on the cold floor.",
@@ -448,13 +452,13 @@ public class World {
                 4
         );
 
-// ===== Create illusion ghosts =====
+        // Illusions (triggered by inspecting furniture)
         fridgeIllusion = new Ghost(
                 "Fridge illusion",
                 """
-                You open the fridge and your eyes fall on a severed head, your grandmother’s.
-                Blood drips slowly from it.Panic grips you and you slam the door shut.
-                When you dare to open it again, the fridge is empty, but the stench of rotten meat fills your nostrils, lingering and suffocating.""",
+                        You open the fridge and your eyes fall on a severed head, your grandmother’s.
+                        Blood drips slowly from it. Panic grips you and you slam the door shut.
+                        When you dare to open it again, the fridge is empty, but the stench of rotten meat fills your nostrils, lingering and suffocating.""",
                 Ghost.Type.ILLUSION,
                 2
         );
@@ -462,20 +466,20 @@ public class World {
         paintingIllusion = new Ghost(
                 "Painting illusion",
                 """
-                You blink.
-                A figure now stands behind the bedroom window in the painting.
-                Still. Watching you. It turns and walks out of view.
-                A soft thump echoes from above. Footsteps. The second floor.
-                Your eyes return to the painting.
-                The figure is back. this time behind the living room window. It moves again, disappearing.
-                The footsteps sound closer now. Behind you. You turn. Nothing.
-                When you look back at the painting, the figure is there, no face, pressed close behind the glass.
-                It lunges forward, screeching.
-                You cry out, eyes shut, arms raised.
-                Silence...
-                When you open your eyes, the painting is unchanged.
-                The manor. The sunset. Empty windows.
-                Cold sweat clings to your skin.""",
+                        You blink.
+                        A figure now stands behind the bedroom window in the painting.
+                        Still. Watching you. It turns and walks out of view.
+                        A soft thump echoes from above. Footsteps. The second floor.
+                        Your eyes return to the painting.
+                        The figure is back. This time behind the living room window. It moves again, disappearing.
+                        The footsteps sound closer now. Behind you. You turn. Nothing.
+                        When you look back at the painting, the figure is there, no face, pressed close behind the glass.
+                        It lunges forward, screeching.
+                        You cry out, eyes shut, arms raised.
+                        Silence...
+                        When you open your eyes, the painting is unchanged.
+                        The manor. The sunset. Empty windows.
+                        Cold sweat clings to your skin.""",
                 Ghost.Type.ILLUSION,
                 2
         );
@@ -483,9 +487,9 @@ public class World {
         mirrorIllusion = new Ghost(
                 "Mirror illusion",
                 """
-                Your reflection moves independently, tilting its head as if studying you.
-                Its eyes darken, and a faint, mocking grin stretches across its face.
-                For a fleeting moment, you swear it’s alive, daring you to blink""",
+                        Your reflection moves independently, tilting its head as if studying you.
+                        Its eyes darken, and a faint, mocking grin stretches across its face.
+                        For a fleeting moment, you swear it’s alive, daring you to blink.""",
                 Ghost.Type.ILLUSION,
                 2
         );
@@ -500,11 +504,11 @@ public class World {
         studyIllusion = new Ghost(
                 "Study desk illusion",
                 """
-                You suddenly feel a presence behind you. When you turn, it’s your grandfather. Sadness washes over his face, then anger. He murmurs:
-                “Why did you come back? You shouldn’t have come back.”
-                As you focus, he suddenly shouts it:
-                “You shouldn’t have come back!”
-                You flinch, closing your eyes. When you open them again, he is gone.""",
+                        You suddenly feel a presence behind you. When you turn, it’s your grandfather. Sadness washes over his face, then anger.
+                        He murmurs: “Why did you come back? You shouldn’t have come back.”
+                        As you focus, he suddenly shouts it:
+                        “You shouldn’t have come back!”
+                        You flinch, closing your eyes. When you open them again, he is gone.""",
                 Ghost.Type.ILLUSION,
                 2
         );
@@ -512,14 +516,16 @@ public class World {
         atticPhotoIllusion = new Ghost(
                 "Attic photo illusion",
                 """
-                you see family photos from holidays spent at your grandparents’ house.
-                In every picture, a shadowy, unrecognizable figure stands at the bedroom window, watching.
-                A chilling realization hits: the house has always been haunted. Perhaps this ghost played a role in your grandparents’ deaths.""",
+                        You see family photos from holidays spent at your grandparents’ house.
+                        In every picture, a shadowy, unrecognizable figure stands at the bedroom window, watching.
+                        A chilling realization hits: the house has always been haunted. Perhaps this ghost played a role in your grandparents’ deaths.""",
                 Ghost.Type.ILLUSION,
                 2
         );
 
-        // Attach main ghosts to locations
+        // Attach main ghosts to locations.
+        // A ghost only attacks when a location script calls EncounterSystem. Only the basement
+        // and the locked bedroom have such a script, so the stairs and balcony ghosts never attack.
         basement.setGhost(basementGhost);
         bottomStairsFirstFloor.setGhost(stairsGhost);
         lockedBedroom.setGhost(lockedRoomGhost);
@@ -528,16 +534,7 @@ public class World {
         // =========================
         // 4. Create furniture and attach items/illusions
         // =========================
-        /*
-        // Basement floor with crowbar + pendant
-        Furniture basementFloor = new Furniture(
-                "Basement floor",
-                "The cold, damp floor of the basement. Your things lie scattered around."
-        );
-        basementFloor.addItem(crowbar);
-        basementFloor.addItem(pendant);
-        basement.addFurniture(basementFloor);
-        */
+        // Crowbar lies on the basement floor; the pendant starts in the player's inventory.
         basement.addItem(crowbar);
 
         // Main hall TV, table, window
@@ -545,7 +542,7 @@ public class World {
                 "TV",
                 """
                 An old TV set, static flickering across its cracked screen.
-                Sometimes, the static resolves into a fleeting image, almost like a memory"""
+                Sometimes, the static resolves into a fleeting image, almost like a memory."""
         );
 
         Furniture mainHallTable = new Furniture(
@@ -553,7 +550,7 @@ public class World {
                 "A scarred table and sagging couch. They creak as if they remember too much."
         );
 
-        // NEW: main hall window, to match 'Examine window' action in the story
+        // Main hall window (the story's "Examine window" action)
         Furniture mainHallWindow = new Furniture(
                 "Window",
                 "A large window beaten by rain. Shadows dance in the storm outside."
@@ -650,7 +647,7 @@ public class World {
                 "A heavy, old box in the attic. The lock looks fragile with age."
         );
         atticBox.setLocked(true);
-        atticBox.setKeys(guestRoomKey, crowbar); // from guest room table
+        atticBox.setKeys(guestRoomKey, crowbar); // guest room key (guest room table) or crowbar
         atticBox.addItem(atticBoxKey);          // key for locked bedroom
 
         Furniture atticPhotos = new Furniture(
@@ -747,7 +744,7 @@ public class World {
                 false
         );
 
-        // Bottom of stairs <-> First floor landing (stairs ghost encounter here)
+        // Bottom of stairs <-> First floor landing (the stairs ghost never attacks, see above)
         new Door(
                 "Stairs to first floor",
                 "Steep stairs leading up into heavier, colder air.",
@@ -777,6 +774,7 @@ public class World {
                 true
         );
 
+        // Study <-> Locked bedroom (requires attic box key)
         new Door(
                 "Bedroom door",
                 "Your grandparents bedroom door.",
@@ -796,14 +794,14 @@ public class World {
                 false
         );
 
-        // Hallway <-> Attic (opened via crowbar in your game logic)
+        // Hallway <-> Attic (not locked; no crowbar needed)
         new Door(
                 "Attic door",
                 "A stuck attic door. The wood looks weak around the lock.",
                 hallway,
                 attic,
                 null,
-                false   // script can enforce crowbar requirement
+                false
         );
 
         // Chapel <-> Locked bedroom (requires attic box key)

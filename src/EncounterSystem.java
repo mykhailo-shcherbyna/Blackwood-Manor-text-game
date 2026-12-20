@@ -24,7 +24,8 @@ public class EncounterSystem {
 
     /**
      *
-     * Handles a combat encounter between the player and a ghost.
+     * Resolves a single ghost attack. The player may block with a weapon, which uses
+     * one of its uses: stunning items negate all damage, others reduce it.
      *
      * @param game the current game instance
      */

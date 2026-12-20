@@ -1,7 +1,6 @@
 import java.util.ArrayList;
 
 /**
- *
  * Represents the player in the game, storing health, inventory, location, and illusion protection.
  */
 public class Player {
@@ -14,7 +13,6 @@ public class Player {
     private int illusionProtection = 0;
 
     /**
-     *
      * Creates a new player with default values.
      */
     public Player() {}
@@ -32,10 +30,10 @@ public class Player {
     }
 
     /**
+     * Adds illusion protection charges. One charge is spent each time an illusion
+     * is blocked (see FurnitureSystem); charges do not expire over time.
      *
-     * Adds a number of turns of illusion protection.
-     *
-     * @param turns number of turns to add (must be positive)
+     * @param turns number of charges to add (ignored if not positive)
      */
     public void addIllusionProtection(int turns) {
         if (turns <= 0) return;
@@ -71,7 +69,6 @@ public class Player {
     }
 
     /**
-     *
      * Checks if the player is dead.
      *
      * @return true if health is 0 or less

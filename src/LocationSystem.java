@@ -2,15 +2,15 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 /**
- *
  * Handles player interactions with locations, including observing surroundings,
  * picking up or dropping items, and executing location scripts.
  */
 public class LocationSystem {
 
     /**
-     *
      * Executes the custom script for the player's current location, if any.
+     * Scripts are one-shot: the script is cleared after this call, so a location's
+     * event (e.g. a ghost attack) only happens on the first visit.
      *
      * @param game the current game instance
      */
@@ -26,7 +26,6 @@ public class LocationSystem {
     }
 
     /**
-     *
      * Prints the title and description of the player's current location.
      *
      * @param game the current game instance
@@ -40,7 +39,6 @@ public class LocationSystem {
     }
 
     /**
-     *
      * Shows all visible items, furniture, and doors at the player's current location.
      *
      * @param game the current game instance
@@ -90,7 +88,6 @@ public class LocationSystem {
     }
 
     /**
-     *
      * Allows the player to drop an item from their inventory at the current location.
      *
      * @param game the current game instance
@@ -141,7 +138,6 @@ public class LocationSystem {
     }
 
     /**
-     *
      * Displays the items present at a location.
      *
      * @param location the location to inspect
@@ -160,7 +156,6 @@ public class LocationSystem {
     }
 
     /**
-     *
      * Displays the furniture present at a location.
      *
      * @param location the location to inspect
@@ -178,7 +173,6 @@ public class LocationSystem {
     }
 
     /**
-     *
      * Displays the doors (exits) available from a location.
      *
      * @param location the location to inspect

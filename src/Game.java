@@ -37,12 +37,12 @@ public class Game {
     /** System responsible for using consumable items. */
     private final ConsumableSystem consumableSystem = new ConsumableSystem();
 
-    public Game() {
-        // System.out.println("World size: " + world.getLocations().size() + " locations.");
-    }
+    public Game() {}
 
     /**
      * Starts the main game loop, initializes the player, and processes commands.
+     * Each turn describes the current location, runs its one-time script (if any),
+     * then reads one command. The loop ends on death, on victory, or when input is closed.
      */
     public void run() {
         running = true;
@@ -141,6 +141,8 @@ public class Game {
             case "consume":
                 consumableSystem.useConsumableItem(this);
                 break;
+            // Developer cheat, disabled for release (see teleport() below).
+            // The report's user manual still lists it as available.
             /*
             case "teleport":
                 teleport();
@@ -171,7 +173,7 @@ public class Game {
     public Scanner getScanner() {
         return scanner;
     }
-    
+
     public Player getPlayer() {
         return world.getPlayer();
     }

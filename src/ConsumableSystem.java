@@ -7,14 +7,15 @@ import java.util.Scanner;
 public class ConsumableSystem {
 
     /**
-     * handles the quantity of the consumable item
-     * @param game
+     * Lets the player choose a consumable item from their inventory and uses it.
+     *
+     * @param game the current game instance
      */
     public void useConsumableItem(Game game) {
         Player player   = game.getPlayer();
         Scanner scanner = game.getScanner();
 
-        // Collect all usable healing items
+        // Collect all usable consumable items
         ArrayList<Item> consumableItems = new ArrayList<>();
 
         for (Item item : player.getInventory()) {
@@ -33,7 +34,9 @@ public class ConsumableSystem {
 
         System.out.println("You can use these consumable items:");
         for (Item item : consumableItems) {
-            System.out.println(" * " + item.getName() + " (heals " + item.getHealingAmount() + " HP)" + " (shields " + item.getIllusionProtectionDuration()+")");
+            System.out.println(
+                " * " + item.getName() + " (heals " + item.getHealingAmount() + " HP)" + " (shields " + item.getIllusionProtectionDuration()+")"
+            );
         }
 
         while (true) {
@@ -55,9 +58,11 @@ public class ConsumableSystem {
     }
 
     /**
-     * Applies the effects of consumable item
-     * @param player
-     * @param item
+     * Applies the effects of a consumable item: healing, illusion protection,
+     * and one use; the item is removed once depleted.
+     *
+     * @param player the player using the item
+     * @param item   the consumable item to apply
      */
     private void applyConsumableItem(Player player, Item item) {
         if (item.isDepleted() || !item.isConsumable()) {
@@ -103,9 +108,6 @@ public class ConsumableSystem {
         }
         return null;
     }
-
-
-
 }
 
 
